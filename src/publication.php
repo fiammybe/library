@@ -143,7 +143,7 @@ if($publicationObj && !$publicationObj->isNew())
 			$related_work_objects = $related_works = array();
 			
 			$criteria = icms_buildCriteria(array('source' => $publication['publication_id'], 
-				'online_status', '1'));
+				'online_status' => '1'));
 			$related_work_objects = $library_publication_handler->getObjects($criteria, TRUE);
 			if ($related_work_objects) {
 				foreach ($related_work_objects as $pubObj) {

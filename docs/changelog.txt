@@ -1,6 +1,23 @@
 Version history
 ===============
 
+Version 1.04 BETA (9/12/2026)
+-----------------------------
+- Compatibility with ImpressCMS 2.1 (and 2.0) on PHP 7.4 - 8.4.
+- Remove the namespace from the module classes, so that the core can find mod_library_Publication(Handler)
+  again (and fix the parse error on PHP 7.4).
+- Replace the removed IcmsPersistableTree / IcmsPersistableController classes with icms_ipf_Tree /
+  icms_ipf_Controller.
+- Make mod_library_Publication::getAdminViewItemLink() compatible with the 2.1 parent signature
+  (fatal error during install on 2.1).
+- Make the module preferences available to icms_getConfig() on the module's own pages again (date format,
+  display preferences and image sizes were ignored).
+- Remove debug output from icms_version.php that broke redirects and the module admin.
+- Use icms_pagetitle instead of the deprecated xoops_pagetitle on the timeline page.
+- Replace the deprecated FILTER_SANITIZE_STRING filter (PHP 8.1+).
+- Fix several PHP 8 warnings (undefined variables, dynamic property, passing function results by reference).
+- Fix the related works query on collection pages.
+
 Version 1.0 BETA (29/7/2012)
 ----------------------------
 - First beta release of the module.

@@ -62,14 +62,14 @@ function validate($input_var, $valid_vars) {
 
 			case 'plaintext': // Stripped down plaintext with tags removed
 				if (is_string($input_var[$key])) {
-					$dirty_text = trim(filter_var($input_var[$key], FILTER_SANITIZE_STRING));
+					$dirty_text = trim(str_replace(array("\"", "'"), array("&#34;", "&#39;"), strip_tags($input_var[$key])));
 					$clean_var[$key] = (string)$dirty_text;
 				}
 				break;
 
 			case 'name':
 				if (is_string($input_var[$key])) {
-					$dirty_name = trim(filter_var($input_var[$key], FILTER_SANITIZE_STRING));
+					$dirty_name = trim(str_replace(array("\"", "'"), array("&#34;", "&#39;"), strip_tags($input_var[$key])));
 					$clean_var[$key] = (string)$dirty_name;
 				}
 				break;

@@ -10,16 +10,6 @@
  * @version        $Id$
  */
 
-namespace src\class;
-
-use icms;
-use icms_db_criteria_Compo;
-use icms_db_criteria_Item;
-use icms_db_legacy_Database;
-use icms_ipf_Handler;
-use str;
-use type;
-
 defined("ICMS_ROOT_PATH") or die("ICMS root path not defined");
 
 class mod_library_PublicationHandler extends icms_ipf_Handler
@@ -630,7 +620,7 @@ class mod_library_PublicationHandler extends icms_ipf_Handler
 
         // Check if caching is enabled for this module. The cache time is stored in a serialised
         // string in config table (module_cache), and is indicated in seconds. Uncached = 0.
-        if ($cache_status[$module_id] > 0) {
+        if (isset($cache_status[$module_id]) && $cache_status[$module_id] > 0) {
             // As PHP's exec() function is often disabled for security reasons
             try {
                 // Index pages, including for tags

@@ -56,7 +56,7 @@ function edittag($tag_id = 0)
 		$categoryObjArray = $sprockets_tag_handler->getObjects($criteria);
 
 		// Get a category tree
-		$categoryTree = new IcmsPersistableTree($categoryObjArray, 'tag_id', 'parent_id');
+		$categoryTree = new icms_ipf_Tree($categoryObjArray, 'tag_id', 'parent_id');
 
 		// Check if the category has any children
 		$allChildCategories = $categoryTree->getAllChild($tagObj->id());
@@ -78,7 +78,7 @@ function edittag($tag_id = 0)
 			}
 		}
 		
-		$controller = new IcmsPersistableController($sprockets_tag_handler);
+		$controller = new icms_ipf_Controller($sprockets_tag_handler);
 		$controller->postDataToObject($tagObj);
 	}
 	
