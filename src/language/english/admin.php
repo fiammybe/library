@@ -43,3 +43,19 @@ define("_AM_LIBRARY_PUBLICATION_OFFLINE", "Publication set offline.");
 define("_AM_LIBRARY_PUBLICATION_ONLINE", "Publication set online.");
 define("_AM_LIBRARY_PUBLICATION_FEDERATION_ENABLED", "Federation enabled.");
 define("_AM_LIBRARY_PUBLICATION_FEDERATION_DISABLED", "Federation disabled.");
+
+// Events
+define("_AM_LIBRARY_EVENTS", "Dated events");
+define("_AM_LIBRARY_EVENT_CREATE", "Add a dated event");
+define("_AM_LIBRARY_EVENT_EDIT", "Edit this event");
+define("_AM_LIBRARY_EVENT_CREATED", "The event was created.");
+define("_AM_LIBRARY_EVENT_MODIFIED", "The event was modified.");
+
+// Import
+define("_AM_LIBRARY_IMPORT", "Import articles from CSV");
+define("_AM_LIBRARY_IMPORT_INFO", "Upload the CSV file saved from the fill-in sheet (separator ';', UTF-8). A preview is shown first; nothing is saved until you confirm. Articles that already exist (same title and year) are skipped.");
+define("_AM_LIBRARY_IMPORT_FILE", "CSV file");
+define("_AM_LIBRARY_IMPORT_PREVIEW", "Preview");
+define("_AM_LIBRARY_IMPORT_CONFIRM", "Import these articles");
+define("_AM_LIBRARY_IMPORT_DONE", "Import finished: %d articles created, %d skipped, %d events, %d categories created.");
+define("_AM_LIBRARY_IMPORT_NO_IMTAGGING", "The imtagging module is not installed, so persons, places and themes cannot be imported.");

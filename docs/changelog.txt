@@ -6,8 +6,6 @@ Version 1.04 BETA (9/12/2026)
 - Compatibility with ImpressCMS 2.1 (and 2.0) on PHP 7.4 - 8.4.
 - Remove the namespace from the module classes, so that the core can find mod_library_Publication(Handler)
   again (and fix the parse error on PHP 7.4).
-- Replace the removed IcmsPersistableTree / IcmsPersistableController classes with icms_ipf_Tree /
-  icms_ipf_Controller.
 - Make mod_library_Publication::getAdminViewItemLink() compatible with the 2.1 parent signature
   (fatal error during install on 2.1).
 - Read the module preferences through library_config(), which uses the loaded module configuration

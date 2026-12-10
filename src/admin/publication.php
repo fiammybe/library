@@ -24,7 +24,6 @@ function editPublication($pubObj)
 	$pubObj->contextualiseFormFields();
 
 	if (!$pubObj->isNew()){
-		$pubObj->loadTags();
 		$pubObj->loadCategories();
 		icms::$module->displayAdminMenu(0, _AM_LIBRARY_PUBLICATIONS . " > " . _CO_ICMS_EDITING);
 		$sform = $pubObj->getForm(_AM_LIBRARY_PUBLICATION_EDIT, "addpublication");
@@ -51,7 +50,6 @@ $clean_op = "";
  */
 $valid_op =  ["mod", "changedField", "addpublication", "del", "view", "changeStatus",
 	"changeFederated", ""];
-$untagged_content = FALSE;
 if (isset($_GET["op"])) {
     $clean_op = htmlentities($_GET["op"]);
 }
@@ -60,15 +58,9 @@ if (isset($_POST["op"])) {
     $clean_op = htmlentities($_POST["op"]);
 }
 
-// Sanitise the tag_id and start (pagination) parameters
+// Sanitise the publication id and category filter parameters
 $clean_publication_id = isset($_GET["publication_id"]) ? (int)$_GET["publication_id"] : 0 ;
-if (isset($_GET['tag_id'])) {
-	if ($_GET['tag_id'] == 'untagged') {
-		$untagged_content = TRUE;
-	}
-}
-
-$clean_tag_id = isset($_GET['tag_id']) ? intval($_GET['tag_id']) : 0 ;
+$clean_category_id = isset($_GET['category_id']) ? (int)$_GET['category_id'] : 0 ;
 
 if (in_array($clean_op, $valid_op, TRUE)) {
 	switch ($clean_op)
@@ -134,115 +126,26 @@ if (in_array($clean_op, $valid_op, TRUE)) {
 			icms_cp_header();
 			icms::$module->displayAdminMenu(0, _AM_LIBRARY_PUBLICATIONS);
 
-		// Display a category select filter (if the Sprockets module is installed)
-		$module = icms_getModuleInfo(basename(dirname(__FILE__, 2)));
-		$sprocketsModule = icms_getModuleInfo('sprockets');
-
-		if (icms_get_module_status("sprockets"))
+		// Display a category select filter (if the imtagging module is installed)
+		$criteria = null;
+		if (icms_get_module_status("imtagging"))
 		{
-			////////////////////////////////////
-			////////// TAG SELECT BOX //////////
-			////////////////////////////////////
-			$tag_select_box = '';
-            $taglink_array = [];
-            $tagged_publication_list = [];
-			$sprockets_tag_handler = icms_getModuleHandler('tag', 'sprockets', 'sprockets');
-			$sprockets_taglink_handler = icms_getModuleHandler('taglink', 'sprockets', 'sprockets');
-
-			if ($untagged_content) {
-				$tag_select_box = $sprockets_tag_handler->getTagSelectBox('publication.php',
-						'untagged', _AM_LIBRARY_PUBLICATION_ALL_PUBLICATIONS, FALSE,
-						icms::$module->getVar('mid'), 'publication', TRUE);
-			} else {
-				$tag_select_box = $sprockets_tag_handler->getTagSelectBox('publication.php',
-						$clean_tag_id, _AM_LIBRARY_PUBLICATION_ALL_PUBLICATIONS, FALSE,
-						icms::$module->getVar('mid'), 'publication', TRUE);
+			$category_handler = icms_getModuleHandler('category', 'imtagging', 'imtagging');
+			$options = '<option value="publication.php">' . _AM_LIBRARY_PUBLICATION_ALL_PUBLICATIONS . '</option>';
+			foreach ($category_handler->getList() as $id => $title) {
+				$options .= '<option value="publication.php?category_id=' . (int)$id . '"'
+					. ($id == $clean_category_id ? ' selected="selected"' : '') . '>' . $title . '</option>';
 			}
+			echo '<h3>' . _AM_LIBRARY_PUBLICATION_FILTER_BY_CATEGORY . '</h3>'
+				. '<select onchange="location.href=this.value">' . $options . '</select>';
 
-			if ($untagged_content || $clean_tag_id)
+			if ($clean_category_id)
 			{
-				// Get a list of publication IDs belonging to this tag
+				// Use the publication ids of this category (and subcategories) to filter the table
+				$ids = $library_publication_handler->getPublicationIdsForCategory($clean_category_id);
 				$criteria = new icms_db_criteria_Compo();
-				if ($untagged_content) {
-					$criteria->add(new icms_db_criteria_Item('tid', 0));
-				} else {
-					$criteria->add(new icms_db_criteria_Item('tid', $clean_tag_id));
-				}
-
-				$criteria->add(new icms_db_criteria_Item('mid', icms::$module->getVar('mid')));
-				$criteria->add(new icms_db_criteria_Item('item', 'publication'));
-				$taglink_array = $sprockets_taglink_handler->getObjects($criteria);
-				foreach ($taglink_array as $taglink) {
-					$tagged_publication_list[] = $taglink->getVar('iid');
-				}
-
-				$tagged_publication_list = "('" . implode("','", $tagged_publication_list) . "')";
-
-				// Use the list to filter the persistable table
-				$criteria = new icms_db_criteria_Compo();
-				$criteria->add(new icms_db_criteria_Item('publication_id', $tagged_publication_list, 'IN'));
+				$criteria->add(new icms_db_criteria_Item('publication_id', "('" . implode("','", $ids ?: [0]) . "')", 'IN'));
 			}
-
-			/////////////////////////////////////////
-			////////// CATEGORY SELECT BOX //////////
-			/////////////////////////////////////////
-			$category_select_box = '';
-            $taglink_array = [];
-            $categorised_publication_list = [];
-			$sprockets_tag_handler = icms_getModuleHandler('tag', $sprocketsModule->getVar('dirname'),
-				'sprockets');
-			$sprockets_taglink_handler = icms_getModuleHandler('taglink',
-					$sprocketsModule->getVar('dirname'), 'sprockets');
-
-			$category_select_box = $sprockets_tag_handler->getCategorySelectBox('publication.php',
-						$clean_tag_id, _AM_LIBRARY_PUBLICATION_ALL_PUBLICATIONS, icms::$module->getVar('mid'));
-
-			if ($clean_tag_id)
-			{
-				// Get a list of publication IDs belonging to this tag
-				$criteria = new icms_db_criteria_Compo();
-				$criteria->add(new icms_db_criteria_Item('tid', $clean_tag_id));
-				$criteria->add(new icms_db_criteria_Item('mid', $module->getVar('mid')));
-				$criteria->add(new icms_db_criteria_Item('item', 'publication'));
-				$taglink_array = $sprockets_taglink_handler->getObjects($criteria);
-				foreach ($taglink_array as $taglink) {
-					$categorised_publication_list[] = $taglink->getVar('iid');
-				}
-
-				$categorised_publication_list = "('" . implode("','", $categorised_publication_list) . "')";
-
-				// Use the list to filter the persistable table
-				$criteria = new icms_db_criteria_Compo();
-				$criteria->add(new icms_db_criteria_Item('publication_id', $categorised_publication_list, 'IN'));
-			}
-		}
-
-		// Display the tag/category select boxes in a table, side by side to save space
-		if (!empty($tag_select_box) || !empty($category_select_box))
-		{
-			$select_box_code = '<table><tr>';
-			if (!empty($tag_select_box)) {
-				$select_box_code .= '<td><h3>' . _AM_LIBRARY_PUBLICATION_FILTER_BY_TAG . '</h3></td>';
-			}
-
-			if (!empty($category_select_box)) {
-				$select_box_code .= '<td><h3>' . _AM_LIBRARY_PUBLICATION_FILTER_BY_CATEGORY . '</h3></td>';
-			}
-
-			$select_box_code .= '</tr><tr>';
-			if (!empty($tag_select_box)) {
-				$select_box_code .= '<td>' . $tag_select_box . '</td>';
-			}
-
-			if (!empty($category_select_box)) {
-				$select_box_code .= '<td>' . $category_select_box . '</td>';
-			}
-
-			echo $select_box_code . '</tr></table>';
-		}
-
-		if (empty($criteria)) {
-			$criteria = null;
 		}
 
 		$objectTable = new icms_ipf_view_Table($library_publication_handler, $criteria);
@@ -256,14 +159,10 @@ if (in_array($clean_op, $valid_op, TRUE)) {
 		$objectTable->addColumn(new icms_ipf_view_Column('date'));
 		$objectTable->setDefaultSort('date');
 		$objectTable->setDefaultOrder('DESC');
-		if (icms_get_module_status("sprockets")) {
-			$objectTable->addColumn(new icms_ipf_view_Column('federated'));
-			$objectTable->addFilter('online_status', 'online_status_filter');
-			$objectTable->addFilter('format', 'format_filter');
-			$objectTable->addFilter('type' , 'type_filter');
-			$objectTable->addFilter('rights', 'rights_filter');
-			$objectTable->addFilter('federated', 'federated_filter');
-		}
+		$objectTable->addFilter('online_status', 'online_status_filter');
+		$objectTable->addFilter('format', 'format_filter');
+		$objectTable->addFilter('type' , 'type_filter');
+		$objectTable->addFilter('rights', 'rights_filter');
 
 		$objectTable->addIntroButton("addpublication", "publication.php?op=mod", _AM_LIBRARY_PUBLICATION_CREATE);
 		$icmsAdminTpl->assign("library_publication_table", $objectTable->fetch());

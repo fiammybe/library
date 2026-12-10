@@ -106,7 +106,7 @@ define("_MI_LIBRARY_META_KEYWORDSDSC", "Used to customise the keywords meta tag 
 // Display preferences
 define("_MI_LIBRARY_SHOW_TAG_SELECT_BOX", "Show tag select box");
 define("_MI_LIBRARY_SHOW_TAG_SELECT_BOX_DSC", "Toggles the tag select box on/off for the projects 
-	index page (only if Sprockets module installed).");
+	index page.");
 define("_MI_LIBRARY_DISPLAY_COUNTER", "Display views counter field");
 define("_MI_LIBRARY_DISPLAY_COUNTERDSC", "Toggles visibility in user-side templates");
 define("_MI_LIBRARY_DISPLAY_CREATOR", "Display author field");
@@ -170,3 +170,10 @@ define("_MI_LIBRARY_PUBLICATION_INDEX_DISPLAY_MODEDSC", "Toggles how the new pub
     displayed. Select 'yes' to display descriptive summaries of each publication (it is more
     attractive and aids user navigation as screenshots are enabled). Select 'no' to display a
     summary table.");
+
+// Events, today page, import
+define("_MI_LIBRARY_EVENTS", "Dated events");
+define("_MI_LIBRARY_IMPORT", "Import articles (CSV)");
+define("_MI_LIBRARY_TODAY_DIRECTORY", "Today");
+define("_MI_LIBRARY_TODAY_BLOCK", "Today in history");
+define("_MI_LIBRARY_TODAY_BLOCKDSC", "Shows the historical event closest to today, with the article that covers it.");
