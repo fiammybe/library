@@ -61,7 +61,7 @@ class mod_library_Publication extends icms_ipf_seo_Object
             false,
             false,
             false,
-            icms_getConfig('default_language', 'library')
+            library_config('default_language')
         );
         $this->quickInitVar("rights", XOBJ_DTYPE_TXTBOX, true);
         $this->quickInitVar("publisher", XOBJ_DTYPE_TXTBOX, false);
@@ -73,7 +73,7 @@ class mod_library_Publication extends icms_ipf_seo_Object
             true,
             false,
             false,
-            icms_getConfig('library_default_federation', 'library')
+            library_config('library_default_federation')
         );
         $this->quickInitVar("submission_time", XOBJ_DTYPE_LTIME, true);
         $this->quickInitVar("submitter", XOBJ_DTYPE_INT, true);
@@ -235,7 +235,7 @@ class mod_library_Publication extends icms_ipf_seo_Object
     {
         $date = $this->getVar('date', 'e');
         if ($date) {
-            $date = date(icms_getConfig('date_format', 'library'), $date);
+            $date = date(library_config('date_format'), $date);
         }
 
         return $date;
@@ -430,7 +430,7 @@ class mod_library_Publication extends icms_ipf_seo_Object
     public function submission_time()
     {
         $submission_time = $this->getVar('submission_time', 'e');
-        return date(icms_getConfig('date_format', 'library'), $submission_time);
+        return date(library_config('date_format'), $submission_time);
     }
 
     /**

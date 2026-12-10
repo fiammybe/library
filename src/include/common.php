@@ -33,3 +33,24 @@ if (!defined("LIBRARY_ADMIN_URL")) {
 
 // Include the common language file of the module
 icms_loadLanguageFile("library", "common");
+
+if (!function_exists('library_config')) {
+	/**
+	 * Module preference of Library.
+	 *
+	 * icms_getConfig() can answer NULL for every key while the page is served by this module, so
+	 * the loaded module configuration is read first.
+	 *
+	 * @param string $key preference name
+	 * @return mixed
+	 */
+	function library_config($key)
+	{
+		if (is_object(icms::$module) && icms::$module->getVar('dirname') == 'library'
+				&& isset(icms::$module->config[$key])) {
+			return icms::$module->config[$key];
+		}
+
+		return icms_getConfig($key, 'library');
+	}
+}
