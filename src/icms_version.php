@@ -17,7 +17,7 @@ defined("ICMS_ROOT_PATH") or die("ICMS root path not defined");
 /**  General Information  */
 $modversion = array(
 	"name"						=> _MI_LIBRARY_MD_NAME,
-	"version"					=> "1.03",
+	"version"					=> "1.04",
 	"description"				=> _MI_LIBRARY_MD_DESC,
 	"author"					=> "Madfish (Simon Wilkinson)",
 	"credits"					=> "",
@@ -33,7 +33,7 @@ $modversion = array(
 	"image"						=> "images/icon_big.png", /* for backward compatibility */
 
 /**  Development information */
-	"status_version"			=> "1.03",
+	"status_version"			=> "1.04",
 	"status"					=> "Final",
 	"date"						=> "1/8/2013",
 	"author_word"				=> "",
@@ -67,20 +67,16 @@ $modversion = array(
 
 /** Menu information */
 $modversion['hasMain'] = 1;
-$sprocketsModule = icms_getModuleInfo('sprockets');
 $i = 0;
 $modversion['sub'][$i]['name'] = _MI_LIBRARY_PUBLICATION_NEW;
 $modversion['sub'][$i]['url'] = "publication.php";
 $i++;
-if (icms_get_module_status("sprockets")) {
-	$modversion['sub'][$i]['name'] = _MI_LIBRARY_TAG_DIRECTORY;
-	$modversion['sub'][$i]['url'] = "tag.php";
-	$i++;
+$modversion['sub'][$i]['name'] = _MI_LIBRARY_TODAY_DIRECTORY;
+$modversion['sub'][$i]['url'] = "today.php";
+$i++;
+if (icms_get_module_status("imtagging")) {
 	$modversion['sub'][$i]['name'] = _MI_LIBRARY_CATEGORY_DIRECTORY;
-	$modversion['sub'][$i]['url'] = "tag.php?label_type=1";
-	$i++;
-	$modversion['sub'][$i]['name'] = _MI_LIBRARY_OPEN_ARCHIVES_INITIATIVE;
-	$modversion['sub'][$i]['url'] = "open-archives-initiative.php";
+	$modversion['sub'][$i]['url'] = "tag.php";
 	$i++;
 }
 $modversion['sub'][$i]['name'] = _MI_LIBRARY_TIMELINE_DIRECTORY;
@@ -95,12 +91,15 @@ $modversion['manual']['wiki'][] = "<a href='http://wiki.impresscms.org/index.php
 
 /** Database information */
 $modversion['object_items'][1] = 'publication';
+$modversion['object_items'][] = 'event';
 
 $modversion["tables"] = icms_getTablesArray($modversion['dirname'], $modversion['object_items']);
 
 /** Templates information - subtemplates that will be included must be declared before the calling file */
 $modversion['templates'] = array(
 	array("file" => "library_admin_publication.html", "description" => "Publication admin index"),
+	array("file" => "library_admin_event.html", "description" => "Event admin index"),
+	array("file" => "library_admin_import.html", "description" => "Import admin page"),
 	array("file" => "library_publication_text.html", "description" => "Subtemplate for text publications"),
 	array("file" => "library_publication_sound.html", "description" => "Subtemplate for sound publications"),
 	array("file" => "library_publication_image.html", "description" => "Subtemplate for image publications"),
@@ -108,8 +107,8 @@ $modversion['templates'] = array(
 	array("file" => "library_publication_collection.html", "description" => "Subtemplate for collection publications"),
 	array("file" => "library_publication.html", "description" => "Publication container template"),
 	array("file" => "library_timeline.html", "description" => "Publication timeline page"),
-	array("file" => "library_tag.html", "description" => "Tag index page"),
-	array("file" => "library_open_archive.html", "description" => "Open Archives Initiative page"),
+	array("file" => "library_tag.html", "description" => "Category index page"),
+	array("file" => "library_today.html", "description" => "Today page (events, anniversaries, annual feasts)"),
 	array("file" => "library_rss.html", "description" => "Generates RSS feeds"),
 	array('file' => 'library_header.html', 'description' => 'Module header'),
 	array('file' => 'library_footer.html', 'description' => 'Module footer'),
@@ -129,10 +128,21 @@ $modversion['blocks'][1] = array(
 	'template' => 'library_block_recent.html'
 );
 
+// Displays the event closest to today, with the linked publication
+$modversion['blocks'][] = array(
+	'file' => 'library_today.php',
+	'name' => _MI_LIBRARY_TODAY_BLOCK,
+	'description' => _MI_LIBRARY_TODAY_BLOCKDSC,
+	'show_func' => 'show_today_event',
+	'edit_func' => '',
+	'options' => '',
+	'template' => 'library_block_today.html'
+);
+
 /** Preferences information */
 
 // Prepare start page options
-$start_options = array(0 => 'publication.php', 1 => 'tag.php', 2 => 'category.php', 3 => 'timeline.php');
+$start_options = array(0 => 'publication.php', 1 => 'tag.php', 2 => 'category.php', 3 => 'timeline.php', 4 => 'today.php');
 $start_options = array_flip($start_options);
 
 // default start page for the module
@@ -166,14 +176,6 @@ $modversion['config'][] = array(
 	'name' => 'library_show_tag_select_box',
 	'title' => '_MI_LIBRARY_SHOW_TAG_SELECT_BOX',
 	'description' => '_MI_LIBRARY_SHOW_TAG_SELECT_BOX_DSC',
-	'formtype' => 'yesno',
-	'valuetype' => 'int',
-	'default' =>  '1');
-
-$modversion['config'][] = array(
-	'name' => 'library_enable_archive',
-	'title' => '_MI_LIBRARY_ENABLE_ARCHIVE',
-	'description' => '_MI_LIBRARY_ENABLE_ARCHIVE_DSC',
 	'formtype' => 'yesno',
 	'valuetype' => 'int',
 	'default' =>  '1');
@@ -421,4 +423,3 @@ $modversion['notification']['event'][1] = array(
 	'description'=> _MI_LIBRARY_GLOBAL_PUBLICATION_PUBLISHED_NOTIFY_DSC,
 	'mail_template'=> 'global_publication_published',
 	'mail_subject'=> _MI_LIBRARY_GLOBAL_PUBLICATION_PUBLISHED_NOTIFY_SBJ);
-echo "Library module version information loaded successfully.";

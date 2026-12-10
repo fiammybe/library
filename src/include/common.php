@@ -36,10 +36,8 @@ icms_loadLanguageFile("library", "common");
 
 if (!function_exists('library_config')) {
 	/**
-	 * Module preference of Library.
-	 *
-	 * icms_getConfig() can answer NULL for every key while the page is served by this module, so
-	 * the loaded module configuration is read first.
+	 * Module preference of Library. icms_getConfig() can answer NULL for every key while the page is
+	 * served by this module, so read the loaded module configuration first.
 	 *
 	 * @param string $key preference name
 	 * @return mixed

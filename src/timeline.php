@@ -137,51 +137,18 @@ if ($fromyear != 0 && $frommonth != 0) {
 	
 	if (is_array($publicationArray) && $count > 0) {
 		
-		// If Sprockets is installed, prepare tag buffers to reduce database lookups
-		if (icms_get_module_status("sprockets")) {
-			$publication_ids = array_keys($publicationArray);
-			$publication_tags_multi_array = array();
-			$sprockets_tag_handler = icms_getModuleHandler('tag', 'sprockets', 'sprockets');
-			$sprockets_taglink_handler = icms_getModuleHandler('taglink', 'sprockets', 'sprockets');
-			
-			// Only get tag type tags (not categories)
-			$tag_criteria = icms_buildCriteria(array('label_type' => '0'));
-			$tag_buffer = $sprockets_tag_handler->getObjects($tag_criteria, TRUE);
-			$tag_ids = array_keys($tag_buffer);
-			$tag_ids = "('" . implode("','", $tag_ids) . "')";
-			
-			// Only get taglinks relevant to the publications being listed
-			$publication_ids = "('" . implode("','", $publication_ids) . "')";
-			$criteria = new icms_db_criteria_Compo();
-			$criteria->add(new icms_db_criteria_Item('mid', icms::$module->getVar('mid')));
-			$criteria->add(new icms_db_criteria_Item('tid', $tag_ids, 'IN'));
-			$criteria->add(new icms_db_criteria_Item('item', 'publication'));
-			$criteria->add(new icms_db_criteria_Item('iid', $publication_ids, 'IN'));
-			$taglink_buffer = $sprockets_taglink_handler->getObjects($criteria, TRUE, FALSE);
-			
-			// Prepare a multidimensional array holding the tags for each publication
-			foreach ($taglink_buffer as $taglink) {
-				if (!array_key_exists($taglink['iid'], $publication_tags_multi_array)) {
-					$publication_tags_multi_array[$taglink['iid']] = array();				
-				}
-				$publication_tags_multi_array[$taglink['iid']][] = '<a href="' . ICMS_URL
-					. '/modules/' . basename(dirname(__FILE__)) . '/publication.php?tag_id='
-					. $taglink['tid'] . '" title="' . $tag_buffer[$taglink['tid']]->getVar('title') . '">'
-					. $tag_buffer[$taglink['tid']]->getVar('title') . '</a>';
-			}
-		}
-		
 		foreach ($publicationArray as $publicationObj) {
 	    	$htmltitle = '';
 			$publication = array();
 
 	    	$publication['title'] = $publicationObj->getItemLinkWithSEOString();
 	    	$publication['counter'] = $publicationObj->getVar('counter');
-			if (icms_get_module_status("sprockets")) {
-				// Use the publication_id to extract the array of tags relevant to this publication
-				if (isset($publication_tags_multi_array[$publicationObj->getVar('publication_id')])) {
-					$publication['tags'] = implode(', ', $publication_tags_multi_array[$publicationObj->getVar('publication_id')]);
+			if (icms_get_module_status("imtagging")) {
+				$flat = [];
+				foreach ($library_publication_handler->getCategoryGroupsForPublication($publicationObj->getVar('publication_id', 'e')) as $group) {
+					$flat = array_merge($flat, $group['links']);
 				}
+				$publication['tags'] = $flat ? implode(', ', $flat) : FALSE;
 			} else {
 				$publication['tags'] = FALSE;
 			}

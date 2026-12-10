@@ -97,8 +97,6 @@ define("_CO_LIBRARY_ALL", "All publications");
 define("_CO_LIBRARY_PUBLICATION_ALL_TAGS", "-- All publications --");
 
 // Open Archives Initiative Protocol for Metadata Harvesting
-define("_CO_LIBRARY_ARCHIVE_MUST_CREATE", "Error: An archive object must be created before OAIPMH
-    requests can be handled. Please create one via the Open Archive tab in Sprockets administration.");
 define("_CO_LIBRARY_NO_ARCHIVE", "Sorry there are no articles to display yet.");
 define("_CO_LIBRARY_META_ARCHIVE_INDEX_DESCRIPTION", "Open Archives Initiative repository information");
 
@@ -141,3 +139,91 @@ define("_CO_LIBRARY_CATEGORY_INDEX", "Publications: Categories");
 define("_CO_LIBRARY_PUBLICATION_UPDATE_YOUR_SUBSCRIPTIONS", "update your subscriptions");
 define("_CO_LIBRARY_PUBLICATION_UNTAGGED", "Untagged");
 
+
+
+// Categories (imtagging) and extra publication fields
+define("_CO_LIBRARY_PUBLICATION_CATEGORIES", "Persons, places, themes");
+define("_CO_LIBRARY_PUBLICATION_CATEGORIES_DSC", "Tick every person, place, theme or annual feast this article is about. New categories can be created on the spot.");
+define("_CO_LIBRARY_PUBLICATION_SUBTITLE", "Subtitle");
+define("_CO_LIBRARY_PUBLICATION_SUBTITLE_DSC", "Optional subtitle of the article.");
+define("_CO_LIBRARY_PUBLICATION_VENUE", "Originally published in");
+define("_CO_LIBRARY_PUBLICATION_VENUE_DSC", "Journal, yearbook or book in which the article first appeared.");
+define("_CO_LIBRARY_PUBLICATION_ISSUE", "Volume / issue");
+define("_CO_LIBRARY_PUBLICATION_ISSUE_DSC", "For example: 97 (4).");
+define("_CO_LIBRARY_PUBLICATION_PAGES", "Pages");
+define("_CO_LIBRARY_PUBLICATION_PAGES_DSC", "For example: 211-246.");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_FROM", "Period covered: from (year)");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_FROM_DSC", "First year of the period the article is about.");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_TO", "Period covered: until (year)");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_TO_DSC", "Last year of the period the article is about.");
+define("_CO_LIBRARY_PUBLICATION_WHY", "What this article adds");
+define("_CO_LIBRARY_PUBLICATION_WHY_DSC", "What the author found that cannot be read anywhere else.");
+define("_CO_LIBRARY_PUBLICATION_SOURCES", "Sources used");
+define("_CO_LIBRARY_PUBLICATION_SOURCES_DSC", "Archives and sources the article is based on.");
+define("_CO_LIBRARY_PUBLICATION_RELATED", "Related article");
+define("_CO_LIBRARY_PUBLICATION_RELATED_DSC", "Another article that belongs with this one.");
+define("_CO_LIBRARY_PUBLICATION_RECURRING", "Annual moment");
+define("_CO_LIBRARY_PUBLICATION_RECURRING_DSC", "A fixed moment in the year this article fits with, for example a procession or a season.");
+define("_CO_LIBRARY_PUBLICATION_CURRENT_NOTE", "Current event");
+define("_CO_LIBRARY_PUBLICATION_CURRENT_NOTE_DSC", "An exhibition, commemoration or news item this article relates to right now.");
+define("_CO_LIBRARY_PUBLICATION_PERMISSION", "May be published online?");
+define("_CO_LIBRARY_PUBLICATION_PERMISSION_DSC", "Whether permission to publish this article online has been settled.");
+define("_CO_LIBRARY_PUBLICATION_COPY_STATUS", "Copy available");
+define("_CO_LIBRARY_PUBLICATION_COPY_STATUS_DSC", "Which copy of the article exists.");
+define("_CO_LIBRARY_PUBLICATION_SCANNED", "Scanned");
+define("_CO_LIBRARY_PUBLICATION_SCANNED_DSC", "The article was scanned and stored as a text-searchable PDF.");
+define("_CO_LIBRARY_PUBLICATION_EVENTS", "Dates in this article");
+
+// Rights options
+define("_CO_LIBRARY_RIGHTS_AUTHOR", "The author");
+define("_CO_LIBRARY_RIGHTS_PUBLISHER", "The publisher");
+define("_CO_LIBRARY_RIGHTS_SOCIETY", "A society or institution");
+define("_CO_LIBRARY_RIGHTS_UNKNOWN", "Unknown");
+
+// Permission options
+define("_CO_LIBRARY_PERMISSION_TO_CHECK", "Still to be checked");
+define("_CO_LIBRARY_PERMISSION_AUTHOR", "Yes, the author decides");
+define("_CO_LIBRARY_PERMISSION_GRANTED", "Yes, permission granted");
+define("_CO_LIBRARY_PERMISSION_LATER", "Only after a certain year");
+define("_CO_LIBRARY_PERMISSION_NO", "No");
+
+// Copy options
+define("_CO_LIBRARY_COPY_ORIGINAL", "Original journal or book");
+define("_CO_LIBRARY_COPY_OFFPRINT", "Offprint");
+define("_CO_LIBRARY_COPY_DIGITAL", "Digital file of the text");
+define("_CO_LIBRARY_COPY_PHOTOCOPY", "Photocopy only");
+define("_CO_LIBRARY_COPY_NONE", "No copy left");
+
+// Events
+define("_CO_LIBRARY_EVENT_PUBLICATION_ID", "Publication");
+define("_CO_LIBRARY_EVENT_PUBLICATION_ID_DSC", "The article this date appears in.");
+define("_CO_LIBRARY_EVENT_EVENT_DAY", "Day");
+define("_CO_LIBRARY_EVENT_EVENT_DAY_DSC", "Day of the month (1-31).");
+define("_CO_LIBRARY_EVENT_EVENT_MONTH", "Month");
+define("_CO_LIBRARY_EVENT_EVENT_MONTH_DSC", "Month (1-12).");
+define("_CO_LIBRARY_EVENT_EVENT_YEAR", "Year");
+define("_CO_LIBRARY_EVENT_EVENT_YEAR_DSC", "Year of the event; leave empty when unknown.");
+define("_CO_LIBRARY_EVENT_EVENT_DESCRIPTION", "What happened");
+define("_CO_LIBRARY_EVENT_EVENT_DESCRIPTION_DSC", "For example: Mary of Burgundy dies after a fall from her horse.");
+define("_CO_LIBRARY_EVENT_INVALID_DATE", "This day does not exist in that month.");
+
+// Today page
+define("_CO_LIBRARY_TODAY", "Today in the Burgundian Netherlands");
+define("_CO_LIBRARY_TODAY_ON_THIS_DAY", "Today");
+define("_CO_LIBRARY_TODAY_AROUND", "Around these days");
+define("_CO_LIBRARY_TODAY_YEARS_AGO", "years ago");
+define("_CO_LIBRARY_TODAY_READ", "Read the article");
+define("_CO_LIBRARY_TODAY_ANNIVERSARIES", "Commemorated this year");
+define("_CO_LIBRARY_TODAY_SEASON", "Through the year");
+define("_CO_LIBRARY_TODAY_NEXT", "Coming up");
+define("_CO_LIBRARY_TODAY_NO_EVENTS", "No dated events have been added yet.");
+define("_CO_LIBRARY_TODAY_HOLY_BLOOD", "Procession of the Holy Blood");
+define("_CO_LIBRARY_TODAY_ASCENSION", "Ascension Day");
+define("_CO_LIBRARY_TODAY_PICK_DATE", "Show this page on");
+define("_CO_LIBRARY_TODAY_TODAY_BUTTON", "Today");
+define("_CO_LIBRARY_TODAY_DAYS_AGO", "days ago");
+define("_CO_LIBRARY_TODAY_IN_DAYS", "in %d days");
+define("_CO_LIBRARY_TODAY_DAYS_AGO_N", "%d days ago");
+define("_CO_LIBRARY_TODAY_TOMORROW", "tomorrow");
+define("_CO_LIBRARY_TODAY_YESTERDAY", "yesterday");
+define("_CO_LIBRARY_TODAY_SAME_DAY", "on this day");

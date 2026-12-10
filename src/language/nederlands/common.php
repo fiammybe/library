@@ -97,7 +97,6 @@ define("_CO_LIBRARY_ALL", "Alle publicaties");
 define("_CO_LIBRARY_PUBLICATION_ALL_TAGS", "-- Alle publicaties --");
 
 // Open Archives Initiative Protocol for Metadata Harvesting
-define("_CO_LIBRARY_ARCHIVE_MUST_CREATE", "Fout: Een archiefobject moet worden aangemaakt voordat OAIPMH-verzoeken kunnen worden verwerkt. Maak er een aan via het Open Archive-tabblad in de Sprockets-administratie.");
 define("_CO_LIBRARY_NO_ARCHIVE", "Er zijn nog geen artikelen om weer te geven.");
 
 // Timeline page
@@ -139,4 +138,89 @@ define("_CO_LIBRARY_CATEGORY_INDEX", "Publications: Categories");
 define("_CO_LIBRARY_PUBLICATION_UPDATE_YOUR_SUBSCRIPTIONS", "update uw abonnementen");
 define("_CO_LIBRARY_PUBLICATION_UNTAGGED", "Untagged");
 
+// Categorieën (imtagging) en extra velden
+define("_CO_LIBRARY_PUBLICATION_CATEGORIES", "Personen, plaatsen, thema's");
+define("_CO_LIBRARY_PUBLICATION_CATEGORIES_DSC", "Vink elke persoon, plaats, elk thema of jaarlijks feest aan waarover dit artikel gaat. Nieuwe categorieën kunnen ter plekke worden aangemaakt.");
+define("_CO_LIBRARY_PUBLICATION_SUBTITLE", "Ondertitel");
+define("_CO_LIBRARY_PUBLICATION_SUBTITLE_DSC", "Eventuele ondertitel van het artikel.");
+define("_CO_LIBRARY_PUBLICATION_VENUE", "Oorspronkelijk verschenen in");
+define("_CO_LIBRARY_PUBLICATION_VENUE_DSC", "Tijdschrift, jaarboek of boek waarin het artikel voor het eerst verscheen.");
+define("_CO_LIBRARY_PUBLICATION_ISSUE", "Jaargang / nummer");
+define("_CO_LIBRARY_PUBLICATION_ISSUE_DSC", "Bijvoorbeeld: 97 (4).");
+define("_CO_LIBRARY_PUBLICATION_PAGES", "Bladzijden");
+define("_CO_LIBRARY_PUBLICATION_PAGES_DSC", "Bijvoorbeeld: 211-246.");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_FROM", "Behandelde periode: van (jaar)");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_FROM_DSC", "Eerste jaar van de periode waarover het artikel gaat.");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_TO", "Behandelde periode: tot (jaar)");
+define("_CO_LIBRARY_PUBLICATION_PERIOD_TO_DSC", "Laatste jaar van de periode waarover het artikel gaat.");
+define("_CO_LIBRARY_PUBLICATION_WHY", "Wat dit artikel toevoegt");
+define("_CO_LIBRARY_PUBLICATION_WHY_DSC", "Wat de auteur vond dat nergens anders te lezen is.");
+define("_CO_LIBRARY_PUBLICATION_SOURCES", "Gebruikte bronnen");
+define("_CO_LIBRARY_PUBLICATION_SOURCES_DSC", "Archieven en bronnen waarop het artikel steunt.");
+define("_CO_LIBRARY_PUBLICATION_RELATED", "Verwant artikel");
+define("_CO_LIBRARY_PUBLICATION_RELATED_DSC", "Een ander artikel dat bij dit hoort.");
+define("_CO_LIBRARY_PUBLICATION_RECURRING", "Jaarlijks moment");
+define("_CO_LIBRARY_PUBLICATION_RECURRING_DSC", "Een vast moment in het jaar waarbij dit artikel past, bijvoorbeeld een processie of een seizoen.");
+define("_CO_LIBRARY_PUBLICATION_CURRENT_NOTE", "Actualiteit");
+define("_CO_LIBRARY_PUBLICATION_CURRENT_NOTE_DSC", "Een tentoonstelling, herdenking of nieuwsfeit waarmee dit artikel nu verband houdt.");
+define("_CO_LIBRARY_PUBLICATION_PERMISSION", "Mag online?");
+define("_CO_LIBRARY_PUBLICATION_PERMISSION_DSC", "Of de toestemming om dit artikel online te zetten geregeld is.");
+define("_CO_LIBRARY_PUBLICATION_COPY_STATUS", "Beschikbaar exemplaar");
+define("_CO_LIBRARY_PUBLICATION_COPY_STATUS_DSC", "Welk exemplaar van het artikel bestaat.");
+define("_CO_LIBRARY_PUBLICATION_SCANNED", "Gescand");
+define("_CO_LIBRARY_PUBLICATION_SCANNED_DSC", "Het artikel werd gescand en bewaard als doorzoekbare pdf.");
+define("_CO_LIBRARY_PUBLICATION_EVENTS", "Data in dit artikel");
 
+// Rechtenopties
+define("_CO_LIBRARY_RIGHTS_AUTHOR", "De auteur");
+define("_CO_LIBRARY_RIGHTS_PUBLISHER", "De uitgever");
+define("_CO_LIBRARY_RIGHTS_SOCIETY", "Een vereniging of instelling");
+define("_CO_LIBRARY_RIGHTS_UNKNOWN", "Onbekend");
+
+// Toestemmingsopties
+define("_CO_LIBRARY_PERMISSION_TO_CHECK", "Nog na te gaan");
+define("_CO_LIBRARY_PERMISSION_AUTHOR", "Ja, de auteur beslist");
+define("_CO_LIBRARY_PERMISSION_GRANTED", "Ja, toestemming verkregen");
+define("_CO_LIBRARY_PERMISSION_LATER", "Pas na een bepaald jaar");
+define("_CO_LIBRARY_PERMISSION_NO", "Nee");
+
+// Exemplaaropties
+define("_CO_LIBRARY_COPY_ORIGINAL", "Origineel tijdschrift of boek");
+define("_CO_LIBRARY_COPY_OFFPRINT", "Overdruk");
+define("_CO_LIBRARY_COPY_DIGITAL", "Digitaal bestand van de tekst");
+define("_CO_LIBRARY_COPY_PHOTOCOPY", "Enkel fotokopie");
+define("_CO_LIBRARY_COPY_NONE", "Geen exemplaar meer");
+
+// Gebeurtenissen
+define("_CO_LIBRARY_EVENT_PUBLICATION_ID", "Publicatie");
+define("_CO_LIBRARY_EVENT_PUBLICATION_ID_DSC", "Het artikel waarin deze datum voorkomt.");
+define("_CO_LIBRARY_EVENT_EVENT_DAY", "Dag");
+define("_CO_LIBRARY_EVENT_EVENT_DAY_DSC", "Dag van de maand (1-31).");
+define("_CO_LIBRARY_EVENT_EVENT_MONTH", "Maand");
+define("_CO_LIBRARY_EVENT_EVENT_MONTH_DSC", "Maand (1-12).");
+define("_CO_LIBRARY_EVENT_EVENT_YEAR", "Jaar");
+define("_CO_LIBRARY_EVENT_EVENT_YEAR_DSC", "Jaar van de gebeurtenis; leeg laten als het onbekend is.");
+define("_CO_LIBRARY_EVENT_EVENT_DESCRIPTION", "Wat gebeurde er");
+define("_CO_LIBRARY_EVENT_EVENT_DESCRIPTION_DSC", "Bijvoorbeeld: Maria van Bourgondië sterft na een val van haar paard.");
+define("_CO_LIBRARY_EVENT_INVALID_DATE", "Deze dag bestaat niet in die maand.");
+
+// Vandaag
+define("_CO_LIBRARY_TODAY", "Vandaag in de Bourgondische Nederlanden");
+define("_CO_LIBRARY_TODAY_ON_THIS_DAY", "Vandaag");
+define("_CO_LIBRARY_TODAY_AROUND", "Rond deze dagen");
+define("_CO_LIBRARY_TODAY_YEARS_AGO", "jaar geleden");
+define("_CO_LIBRARY_TODAY_READ", "Lees het artikel");
+define("_CO_LIBRARY_TODAY_ANNIVERSARIES", "Dit jaar herdacht");
+define("_CO_LIBRARY_TODAY_SEASON", "Doorheen het jaar");
+define("_CO_LIBRARY_TODAY_NEXT", "Binnenkort");
+define("_CO_LIBRARY_TODAY_NO_EVENTS", "Er zijn nog geen gedateerde gebeurtenissen toegevoegd.");
+define("_CO_LIBRARY_TODAY_HOLY_BLOOD", "Heilig-Bloedprocessie");
+define("_CO_LIBRARY_TODAY_ASCENSION", "Hemelvaart");
+define("_CO_LIBRARY_TODAY_PICK_DATE", "Toon deze pagina op");
+define("_CO_LIBRARY_TODAY_TODAY_BUTTON", "Vandaag");
+define("_CO_LIBRARY_TODAY_DAYS_AGO", "dagen geleden");
+define("_CO_LIBRARY_TODAY_IN_DAYS", "over %d dagen");
+define("_CO_LIBRARY_TODAY_DAYS_AGO_N", "%d dagen geleden");
+define("_CO_LIBRARY_TODAY_TOMORROW", "morgen");
+define("_CO_LIBRARY_TODAY_YESTERDAY", "gisteren");
+define("_CO_LIBRARY_TODAY_SAME_DAY", "op deze dag");
