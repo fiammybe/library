@@ -10,8 +10,9 @@ Version 1.04 BETA (9/12/2026)
   icms_ipf_Controller.
 - Make mod_library_Publication::getAdminViewItemLink() compatible with the 2.1 parent signature
   (fatal error during install on 2.1).
-- Make the module preferences available to icms_getConfig() on the module's own pages again (date format,
-  display preferences and image sizes were ignored).
+- Read the module preferences through library_config(), which uses the loaded module configuration
+  (icms_getConfig() returned NULL on the module's own pages, so date format, display preferences and
+  image sizes were ignored).
 - Remove debug output from icms_version.php that broke redirects and the module admin.
 - Use icms_pagetitle instead of the deprecated xoops_pagetitle on the timeline page.
 - Replace the deprecated FILTER_SANITIZE_STRING filter (PHP 8.1+).

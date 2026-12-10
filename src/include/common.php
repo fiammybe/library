@@ -34,10 +34,23 @@ if (!defined("LIBRARY_ADMIN_URL")) {
 // Include the common language file of the module
 icms_loadLanguageFile("library", "common");
 
-// ImpressCMS 2.0/2.1 no longer fill the global $icmsModuleConfig, which icms_getConfig() relies on
-// when it is asked for the preferences of the module that is currently loaded. Without this, every
-// icms_getConfig('...', 'library') call on the module's own pages returns NULL.
-if (is_object(icms::$module) && icms::$module->getVar('dirname') == LIBRARY_DIRNAME
-		&& empty($GLOBALS['icmsModuleConfig']) && !empty(icms::$module->config)) {
-	$GLOBALS['icmsModuleConfig'] = icms::$module->config;
+if (!function_exists('library_config')) {
+	/**
+	 * Module preference of Library.
+	 *
+	 * icms_getConfig() can answer NULL for every key while the page is served by this module, so
+	 * the loaded module configuration is read first.
+	 *
+	 * @param string $key preference name
+	 * @return mixed
+	 */
+	function library_config($key)
+	{
+		if (is_object(icms::$module) && icms::$module->getVar('dirname') == 'library'
+				&& isset(icms::$module->config[$key])) {
+			return icms::$module->config[$key];
+		}
+
+		return icms_getConfig($key, 'library');
+	}
 }

@@ -21,12 +21,12 @@ class mod_library_PublicationHandler extends icms_ipf_Handler
      */
     public function __construct(&$db)
     {
-        icms_getConfig('display_creator_field', 'library');
+        library_config('display_creator_field');
         parent::__construct($db, "publication", "publication_id", "title", "description", "library");
         $this->enableUpload(["image/gif", "image/jpeg", "image/pjpeg", "image/png"],
-            icms_getConfig('image_file_size', 'library'),
-            icms_getConfig('image_upload_width', 'library'),
-            icms_getConfig('image_upload_height', 'library'));
+            library_config('image_file_size'),
+            library_config('image_upload_width'),
+            library_config('image_upload_height'));
     }
 
     /**
@@ -484,43 +484,43 @@ class mod_library_PublicationHandler extends icms_ipf_Handler
     {
         $library = basename(dirname(__FILE__, 2));
 
-        if (icms_getConfig('display_counter_field', $library) == '0') {
+        if (library_config('display_counter_field') == '0') {
             unset($publication['counter']);
         }
 
-        if (icms_getConfig('display_creator_field', $library) == '0') {
+        if (library_config('display_creator_field') == '0') {
             unset($publication['creator']);
         }
 
-        if (icms_getConfig('display_date_field', $library) == '0') {
+        if (library_config('display_date_field') == '0') {
             unset($publication['date']);
         }
 
-        if (icms_getConfig('display_language_field', $library) == '0') {
+        if (library_config('display_language_field') == '0') {
             unset($publication['language']);
         }
 
-        if (icms_getConfig('display_file_size_field', $library) == '0') {
+        if (library_config('display_file_size_field') == '0') {
             unset($publication['file_size']);
         }
 
-        if (icms_getConfig('display_format_field', $library) == '0') {
+        if (library_config('display_format_field') == '0') {
             unset($publication['format']);
         }
 
-        if (icms_getConfig('display_publisher_field', $library) == '0') {
+        if (library_config('display_publisher_field') == '0') {
             unset($publication['publisher']);
         }
 
-        if (icms_getConfig('display_rights_field', $library) == '0') {
+        if (library_config('display_rights_field') == '0') {
             unset($publication['rights']);
         }
 
-        if (icms_getConfig('display_source_field', $library) == '0') {
+        if (library_config('display_source_field') == '0') {
             unset($publication['source']);
         }
 
-        if (icms_getConfig('display_submitter_field', $library) == '0') {
+        if (library_config('display_submitter_field') == '0') {
             unset($publication['submitter']);
         }
 
@@ -566,10 +566,10 @@ class mod_library_PublicationHandler extends icms_ipf_Handler
         if ($publication['image']) {
             $publication['image'] = '/uploads/' . basename(dirname(__FILE__, 2)) . '/publication/'
                 . $pubObj->getVar('image', 'e');
-            $publication['screenshot_width'] = icms_getConfig('screenshot_width', $library);
-            $publication['screenshot_height'] = icms_getConfig('screenshot_height', $library);
-            $publication['image_width'] = icms_getConfig('image_width', $library);
-            $publication['image_height'] = icms_getConfig('image_height', $library);
+            $publication['screenshot_width'] = library_config('screenshot_width');
+            $publication['screenshot_height'] = library_config('screenshot_height');
+            $publication['image_width'] = library_config('image_width');
+            $publication['image_height'] = library_config('image_height');
         }
 
         // Assign an appropriate template for this publication type.
