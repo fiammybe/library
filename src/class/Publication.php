@@ -12,6 +12,8 @@
 
 defined("ICMS_ROOT_PATH") or die("ICMS root path not defined");
 
+include_once dirname(__FILE__, 2) . '/include/functions.php';
+
 class mod_library_Publication extends icms_ipf_seo_Object {
 	/**
 	 * Constructor
