@@ -1,0 +1,7 @@
+<{if $block.event}>
+<div class="library_block_today">
+	<p><strong><{$block.event.day_month}><{if $block.event.year}> <{$block.event.year}><{/if}></strong> (<{$block.event.when}>)</p>
+	<p><{$block.event.description}></p>
+	<p><a href="<{$block.event.article_url}>"><{$block.event.article_title}></a></p>
+</div>
+<{/if}>

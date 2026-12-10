@@ -16,12 +16,20 @@ $adminmenu[] = [
 	"title" => _MI_LIBRARY_PUBLICATIONS,
 	"link" => "admin/publication.php"];
 
-// Check if Sprockets module is available, otherwise categories page is not available
-if (icms_get_module_status("sprockets")) {
+$adminmenu[] = [
+	"title" => _MI_LIBRARY_EVENTS,
+	"link" => "admin/event.php"];
+
+// Categories (persons, places, themes) are managed in the imtagging module
+if (icms_get_module_status("imtagging")) {
 	$adminmenu[] = [
 	"title" => _MI_LIBRARY_CATEGORIES,
-	"link" => "admin/category.php"];
+	"link" => "../imtagging/admin/category.php"];
 }
+
+$adminmenu[] = [
+	"title" => _MI_LIBRARY_IMPORT,
+	"link" => "admin/import.php"];
 
 $module = icms::handler("icms_module")->getByDirname(basename(dirname(__FILE__, 2)));
 

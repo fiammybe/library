@@ -43,3 +43,19 @@ define("_AM_LIBRARY_PUBLICATION_OFFLINE", "Publicatie offline gezet.");
 define("_AM_LIBRARY_PUBLICATION_ONLINE", "Publicatie online gezet.");
 define("_AM_LIBRARY_PUBLICATION_FEDERATION_ENABLED", "Federatie ingeschakeld.");
 define("_AM_LIBRARY_PUBLICATION_FEDERATION_DISABLED", "Federatie uitgeschakeld.");
+
+// Gebeurtenissen
+define("_AM_LIBRARY_EVENTS", "Gedateerde gebeurtenissen");
+define("_AM_LIBRARY_EVENT_CREATE", "Gedateerde gebeurtenis toevoegen");
+define("_AM_LIBRARY_EVENT_EDIT", "Deze gebeurtenis bewerken");
+define("_AM_LIBRARY_EVENT_CREATED", "De gebeurtenis werd aangemaakt.");
+define("_AM_LIBRARY_EVENT_MODIFIED", "De gebeurtenis werd gewijzigd.");
+
+// Import
+define("_AM_LIBRARY_IMPORT", "Artikels importeren uit CSV");
+define("_AM_LIBRARY_IMPORT_INFO", "Upload het CSV-bestand dat uit het invulblad werd bewaard (scheidingsteken ';', UTF-8). Eerst verschijnt een voorbeeld; er wordt niets bewaard tot u bevestigt. Artikels die al bestaan (zelfde titel en jaar) worden overgeslagen.");
+define("_AM_LIBRARY_IMPORT_FILE", "CSV-bestand");
+define("_AM_LIBRARY_IMPORT_PREVIEW", "Voorbeeld");
+define("_AM_LIBRARY_IMPORT_CONFIRM", "Deze artikels importeren");
+define("_AM_LIBRARY_IMPORT_DONE", "Import voltooid: %d artikels aangemaakt, %d overgeslagen, %d gebeurtenissen, %d categorieën aangemaakt.");
+define("_AM_LIBRARY_IMPORT_NO_IMTAGGING", "De module imtagging is niet geïnstalleerd, dus personen, plaatsen en thema's kunnen niet worden geïmporteerd.");

@@ -1,0 +1,53 @@
+<{includeq file='db:library_header.html'}>
+
+<div class="library_today">
+<{if $library_today_event}>
+	<section class="library_today_event">
+		<p class="library_today_kicker"><{if $library_today_event.when == $smarty.const._CO_LIBRARY_TODAY_SAME_DAY}><{$smarty.const._CO_LIBRARY_TODAY_ON_THIS_DAY}><{else}><{$smarty.const._CO_LIBRARY_TODAY_AROUND}><{/if}></p>
+		<h2><{$library_today_event.day_month}></h2>
+		<p><{if $library_today_event.year}><{$library_today_event.year}> &middot; <{$library_today_event.age}> <{$smarty.const._CO_LIBRARY_TODAY_YEARS_AGO}> &middot; <{/if}><{$library_today_event.when}></p>
+		<h3><{$library_today_event.description}></h3>
+		<p><a href="<{$library_today_event.article_url}>"><{$smarty.const._CO_LIBRARY_TODAY_READ}>: <{$library_today_event.article_title}></a></p>
+	</section>
+<{else}>
+	<p><{$smarty.const._CO_LIBRARY_TODAY_NO_EVENTS}></p>
+<{/if}>
+
+<{if $library_today_anniversaries}>
+	<section class="library_today_anniversaries">
+		<h2><{$smarty.const._CO_LIBRARY_TODAY_ANNIVERSARIES}></h2>
+		<ul>
+		<{foreach item=a from=$library_today_anniversaries}>
+			<li><strong><{$a.age}> <{$smarty.const._CO_LIBRARY_TODAY_YEARS_AGO}></strong> &middot; <{$a.full_date}> &middot; <{$a.description}> (<a href="<{$a.article_url}>"><{$a.article_title}></a>)</li>
+		<{/foreach}>
+		</ul>
+	</section>
+<{/if}>
+
+<{if $library_today_season}>
+	<section class="library_today_season">
+		<h2><{$smarty.const._CO_LIBRARY_TODAY_SEASON}>: <{$library_today_season.title}></h2>
+		<p><{$library_today_season.label}> &middot; <{$library_today_season.date}> &middot; <{$library_today_season.when}></p>
+	</section>
+<{/if}>
+
+<{if $library_today_upcoming}>
+	<section class="library_today_upcoming">
+		<h2><{$smarty.const._CO_LIBRARY_TODAY_NEXT}></h2>
+		<ul>
+		<{foreach item=u from=$library_today_upcoming}>
+			<li><a href="today.php?date=<{$u.iso}>"><{$u.day_month}><{if $u.year}> <{$u.year}><{/if}></a> &middot; <{$u.description}> (<{$u.when}>)</li>
+		<{/foreach}>
+		</ul>
+	</section>
+<{/if}>
+
+<form method="get" action="today.php" class="library_today_picker">
+	<label for="library_today_date"><{$smarty.const._CO_LIBRARY_TODAY_PICK_DATE}></label>
+	<input type="date" id="library_today_date" name="date" value="<{$library_today_iso}>" />
+	<input type="submit" value="OK" />
+	<{if !$library_today_is_real_today}><a href="today.php"><{$smarty.const._CO_LIBRARY_TODAY_TODAY_BUTTON}></a><{/if}>
+</form>
+</div>
+
+<{includeq file='db:library_footer.html'}>

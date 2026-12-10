@@ -66,7 +66,7 @@ define("_MI_LIBRARY_META_KEYWORDSDSC", "Wordt gebruikt om de sleutelwoorden-meta
 
 // Display preferences
 define("_MI_LIBRARY_SHOW_TAG_SELECT_BOX", "Toon tags selectievakje");
-define("_MI_LIBRARY_SHOW_TAG_SELECT_BOX_DSC", "Schakelt het tags selectievakje aan/uit voor de projecten-indexpagina (alleen als Sprockets-module geïnstalleerd).");
+define("_MI_LIBRARY_SHOW_TAG_SELECT_BOX_DSC", "Schakelt het tags selectievakje aan/uit voor de projecten-indexpagina.");
 define("_MI_LIBRARY_DISPLAY_COUNTER", "Aantal bekeken");
 define("_MI_LIBRARY_DISPLAY_COUNTERDSC", "Zichtbaarheid schakelen in gebruikers-template");
 define("_MI_LIBRARY_DISPLAY_CREATOR", "Auteur veld weergeven");
@@ -121,3 +121,10 @@ define("_MI_LIBRARY_GLOBAL_PUBLICATION_PUBLISHED_NOTIFY_SBJ",
 
 // Updated in V1.03
 define("_MI_LIBRARY_PUBLICATION_INDEX_DISPLAY_MODEDSC", "Schakelt hoe de nieuwe publicatie-indexpagina wordt weergegeven. Kies 'ja' om beschrijvende samenvattingen van elke publicatie weer te geven (het is aantrekkelijker en helpt bij navigatie door screenshots ingeschakeld zijn). Kies 'nee' om een samenvattings tabel weer te geven.");
+
+// Gebeurtenissen, vandaag-pagina, import
+define("_MI_LIBRARY_EVENTS", "Gedateerde gebeurtenissen");
+define("_MI_LIBRARY_IMPORT", "Artikels importeren (CSV)");
+define("_MI_LIBRARY_TODAY_DIRECTORY", "Vandaag");
+define("_MI_LIBRARY_TODAY_BLOCK", "Vandaag in de geschiedenis");
+define("_MI_LIBRARY_TODAY_BLOCKDSC", "Toont de historische gebeurtenis die het dichtst bij vandaag ligt, met het artikel dat erover gaat.");
