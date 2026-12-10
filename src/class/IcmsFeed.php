@@ -52,6 +52,8 @@ class IcmsFeed
 
     public $atom_link;
 
+    public $feeds = [];
+
     /**
      * Constructor
      */

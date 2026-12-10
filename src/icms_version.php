@@ -34,8 +34,8 @@ $modversion = array(
 
 /**  Development information */
 	"status_version"			=> "1.04",
-	"status"					=> "Final",
-	"date"						=> "1/8/2013",
+	"status"					=> "Beta",
+	"date"						=> "9/12/2026",
 	"author_word"				=> "",
 
 /** Contributors */

@@ -48,7 +48,7 @@ if ($dateformat == '') {
 	$dateformat = 'm';
 }
 
-$icmsTpl->assign('xoops_pagetitle', icms_core_DataFilter::htmlSpecialchars(_CO_LIBRARY_TIMELINE) . $pgtitle);
+$icmsTpl->assign('icms_pagetitle', icms_core_DataFilter::htmlSpecialchars(_CO_LIBRARY_TIMELINE) . $pgtitle);
 
 $useroffset = '';
 if (is_object(icms::$user)) {

@@ -290,6 +290,7 @@ class mod_library_Publication extends icms_ipf_seo_Object {
 	 * Generates a html snippet for visualising the image
 	 */
 	public function image() {
+		$image_for_display = '';
 		$image = $this->getVar('image', 'e');
 		if ($image) {
 			$image_for_display = '<img src="' . $this->getImageDir() . $image 
@@ -527,7 +528,7 @@ class mod_library_Publication extends icms_ipf_seo_Object {
 		if (!empty ($identifier)) {
 			// Update counter
 			if (!icms_userIsAdmin(icms::$module->getVar('dirname'))) {
-				$this->handler->updateCounter($publicationObj);
+				$this->handler->updateCounter($this);
 			}
             
 			// Send playlist headers to the browser, followed by the audio file URL as contents (iso-8859-1 charset is standard for m3u)
